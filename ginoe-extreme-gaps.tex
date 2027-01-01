@@ -1,0 +1,574 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,array,graphicx}
+\usepackage[hidelinks,pdflinkmargin=0pt]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\erfc}{erfc}
+
+\title[Extreme gaps of real Ginibre eigenvalues]{Extreme gaps between the real eigenvalues of the real Ginibre ensemble}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{January 2027}
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{abstract}
+We determine the limiting laws of the smallest and of the largest distance between consecutive real eigenvalues of an $N\times N$ matrix with independent standard normal entries, $N$ even. The point process of the numbers $\kappa N^{1/2}g^2$, where $g$ runs over these distances and $\kappa=1/(2\sqrt{2\pi})$, converges to a Poisson process of unit intensity. With $\theta=\zeta(3/2)/(2\sqrt{2\pi})$, the numbers $\theta g-\frac12\log N-\log(2\theta)-c_b$ converge to a Poisson process with intensity $e^{-x}\,dx$, where $c_b$ is the constant in the asymptotics of the bulk gap probability, which Forrester derived non-rigorously from a formula of Derrida and Zeitak and FitzGerald, Tribe and Zaboronski proved. In particular the normalised largest gap converges to a Gumbel law.
+\end{abstract}
+
+\maketitle
+\thispagestyle{plain}
+
+\section{Introduction and results}\label{sec:intro}
+
+Extreme spacings of eigenvalues have been studied mainly for determinantal ensembles. For the circular unitary ensemble and the Gaussian unitary ensemble, Ben Arous and Bourgade~\cite{BAB13} found the limit laws of the smallest gaps and the order of the largest gaps. For complex Ginibre matrices, Lopatto and Otto~\cite{LO25} found the asymptotic size of the largest gap in the bulk, and Moreillon~\cite{Mor26} obtains a Gumbel limit for it. The eigenvalues of a real Ginibre matrix form a Pfaffian point process~\cite{BS09,FN07}, and the number of real ones is of order $\sqrt N$. For the non-real eigenvalues of this ensemble Lopatto and Meeker~\cite{LM24} determined the smallest gaps in regions away from the real axis, and they note that regions meeting the axis would need a precise account of the real eigenvalues~\cite[Section~1.3]{LM24}. We prove limit laws for the smallest and the largest gaps between the real eigenvalues themselves, when $N$ is even.
+
+\leavevmode\phantomsection\label{def:G}
+Throughout, $N$ is an even integer and $X_N$ is an $N\times N$ matrix whose entries are independent $N(0,1)$ variables. Let $\lambda_1<\lambda_2<\dots<\lambda_n$ be its real eigenvalues; the number $n$ is random, and the eigenvalues are almost surely distinct. They fill the interval $[-\sqrt N,\sqrt N]$ to leading order. The \emph{gaps} are the numbers $g_i=\lambda_{i+1}-\lambda_i$, $1\le i<n$. Let $g_{\min}$ and $g_{\max}$ be the smallest and the largest gap, with $g_{\min}=\infty$ and $g_{\max}=0$ if $n\le1$.
+
+\leavevmode\phantomsection\label{def:kappa}
+Set
+\[
+\kappa=\frac{1}{2\sqrt{2\pi}},\qquad \theta=\frac{\zeta(3/2)}{2\sqrt{2\pi}},
+\]
+where $\zeta$ is the Riemann zeta function, and
+\[
+c_b=\log 2-\frac14+\frac1{4\pi}\sum_{m=2}^{\infty}\frac1m\Bigl(\sum_{k=1}^{m-1}\frac{1}{\sqrt{k(m-k)}}-\pi\Bigr)\approx 0.0626 .
+\]
+
+\begin{theorem}\label{thm:min}
+Let $N\to\infty$ through even integers. The point process $\sum_{i<n}\delta_{\kappa\sqrt N g_i^2}$ on $(0,\infty)$, a sum of unit point masses, converges in distribution to the Poisson process of unit intensity. Consequently, for every $x>0$,
+\[
+\Prb\bigl(N^{1/4}g_{\min}>x\bigr)\to e^{-\kappa x^2},
+\]
+and for every $k\ge1$ the number $\kappa\sqrt N$ times the square of the $k$th smallest gap converges in distribution to a Gamma variable with density $t^{k-1}e^{-t}/(k-1)!$ on $(0,\infty)$.
+\end{theorem}
+\begin{theorem}\label{thm:max}
+Let $N\to\infty$ through even integers and put
+\leavevmode\phantomsection\label{def:aN}%
+\[
+a_N=\tfrac12\log N+\log(2\theta)+c_b .
+\]
+For disjoint intervals $(x_r,y_r]$, $1\le r\le R$, with $x_r\in\R$ and $y_r\le\infty$, the numbers $\#\{i<n:\ \theta g_i-a_N\in(x_r,y_r]\}$ converge jointly in distribution to independent Poisson variables with means $e^{-x_r}-e^{-y_r}$, where $e^{-\infty}=0$. Consequently
+\[
+\Prb\bigl(\theta g_{\max}-a_N\le x\bigr)\to \exp(-e^{-x}),\qquad x\in\R,
+\]
+and if $g^{(k)}$ denotes the $k$th largest gap then $\Prb(\theta g^{(k)}-a_N\le x)\to \exp(-e^{-x})\sum_{j=0}^{k-1}e^{-jx}/j!$.
+\end{theorem}
+
+The smallest gap is of order $N^{-1/4}$, and the largest gap is $(1+o(1))\log N/(2\theta)$ in probability.
+
+The bulk limit of the real eigenvalues is also the distribution at a fixed time of a system of annihilating Brownian motions. Forrester~\cite{For15} obtained the leading decay $e^{-\theta s}$ of the probability that an interval of length $s$ is empty, and derived the two-term asymptotics with the constant $c_b$ non-rigorously from a formula of Derrida and Zeitak~\cite{DZ96}. FitzGerald, Tribe and Zaboronski~\cite{FTZ22} proved the two-term asymptotics. This input, stated in~\eqref{eq:ftz}, fixes the centring in Theorem~\ref{thm:max}. Figure~\ref{fig:sim} compares both theorems with sampled matrices.
+
+The two theorems rest on different pictures. A small gap is a pair of eigenvalues close together. The expected number of pairs at distance at most $u$ is close to $\kappa\sqrt N\,u^2$ when $u$ is small, and pairs far from each other are almost independent, which leads to Theorem~\ref{thm:min}. A large gap is a long interval without eigenvalues. Such an interval of length $s$ occurs with probability about $e^{c_b-\theta s}$, so one expects about $2\sqrt N\,\theta e^{c_b-\theta s}$ gaps longer than $s$; this number is $e^{-x}$ when $\theta s=a_N+x$. To prove it we cut the window into short cells and count the cells at which a long empty interval begins. Cells far apart give nearly independent events, and cells close together contribute a negligible amount.
+
+Section~\ref{sec:kernel} writes the finite $N$ kernel in a form in which its distance from the limiting kernel is visible. Section~\ref{sec:bulk} compares finite $N$ probabilities with bulk ones and shows that bulk hole probabilities of well separated sets nearly factorise. Theorem~\ref{thm:min} is proved in Section~\ref{sec:min} and Theorem~\ref{thm:max} in Section~\ref{sec:max}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{collapses.pdf}
+\caption{Sampled matrices with $N=2^j$, $6\le j\le12$; the numbers of samples are $200000$, $100000$, $30000$, $8000$, $2000$, $1200$ and $300$. Left: empirical distribution function of $\theta g_{\max}-a_N$ (the horizontal label writes $G_N$ for $g_{\max}$) and the Gumbel function $\exp(-e^{-x})$. Right: empirical tail of $2\sqrt N\int_0^{g_{\min}}\rho_2(0,u)\,du$, where $\rho_2$ is the bulk two-point function of~\eqref{eq:rho2}, and the function $e^{-y}$.}
+\label{fig:sim}
+\end{figure}
+
+\section{The kernel}\label{sec:kernel}
+
+\leavevmode\phantomsection\label{def:K}
+By~\cite[eqs.~(15), (16)]{FN07} (see also~\cite{BS09}), for even $N$ and distinct real $x_1,\dots,x_m$ the $m$-point correlation function of the real eigenvalues is
+\begin{equation}\label{eq:pf}
+\rho^{N}_m(x_1,\dots,x_m)=\Pf\begin{pmatrix} H_N(x_j,x_k) & S_N(x_j,x_k)\\ -S_N(x_k,x_j) & D_N(x_j,x_k)\end{pmatrix}_{j,k=1}^{m},
+\end{equation}
+where $\Pf$ is the Pfaffian, $H_N(x,y)=\sgn(x-y)+I_N(x,y)$ with $\sgn0=0$,
+\begin{multline*}
+I_N(x,y)=\sqrt{\tfrac{2}{\pi}}\sum_{k=0}^{N/2-1}\frac{1}{(2k)!}\Bigl(e^{-x^2/2}x^{2k}\!\int_0^y\! e^{-u^2/2}u^{2k}du\\
+-e^{-y^2/2}y^{2k}\!\int_0^x\! e^{-u^2/2}u^{2k}du\Bigr),
+\end{multline*}
+$S_N=\frac12\partial_yI_N$ and $D_N=\frac12\partial_xS_N$. Note that $I_N(x,x)=0$, so that
+\begin{equation}\label{eq:IS}
+I_N(x,y)=2\int_x^yS_N(x,t)\,dt .
+\end{equation}
+
+\leavevmode\phantomsection\label{def:Q}
+Let $\phi(u)=(2\pi)^{-1/2}e^{-u^2/2}$, let $Q(z)=e^{-z}\sum_{m=0}^{N-2}z^m/m!$ and let $J(x)=\int_0^xe^{-t^2/2}t^{N-2}dt$.
+
+\begin{lemma}\leavevmode\label{lem:kernel}
+For all real $x,y$,
+\begin{align}
+S_N(x,y)&=\phi(x-y)\,Q(xy)+S^{e}(x,y),\qquad S^{e}(x,y)=\frac{\phi(y)\,y^{N-1}J(x)}{(N-2)!},\label{eq:S}\\
+D_N(x,y)&=-\tfrac12(x-y)\,\phi(x-y)\,Q(xy).\label{eq:D}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write $A_k(x)=\int_0^xe^{-u^2/2}u^{2k}du$ and $\nu=N/2-1$. Differentiating $I_N$ in $y$ and halving gives
+\[
+S_N(x,y)=\phi(y)\sum_{k=0}^{\nu}\Bigl(e^{-x^2/2}\frac{(xy)^{2k}}{(2k)!}+\frac{(y^{2k+1}-2ky^{2k-1})A_k(x)}{(2k)!}\Bigr).
+\]
+Integration by parts gives $A_{k+1}(x)=(2k+1)A_{k}(x)-x^{2k+1}e^{-x^2/2}$ for $k\ge0$. Use this, after replacing $k$ by $k+1$, in the terms $-2ky^{2k-1}A_k(x)/(2k)!=-y^{2k-1}A_k(x)/(2k-1)!$:
+\[
+-\sum_{k=1}^{\nu}\frac{y^{2k-1}A_k(x)}{(2k-1)!}=-\sum_{k=0}^{\nu-1}\frac{y^{2k+1}A_k(x)}{(2k)!}+e^{-x^2/2}\sum_{k=0}^{\nu-1}\frac{(xy)^{2k+1}}{(2k+1)!}.
+\]
+The first sum on the right cancels every term of the sum
+\[
+\sum_{k=0}^{\nu}\frac{y^{2k+1}A_k(x)}{(2k)!}
+\]
+except the term $k=\nu$, which is $y^{N-1}J(x)/(N-2)!$. The even and odd powers of $xy$ combine into $\sum_{m\le N-2}(xy)^m/m!$. Since $\phi(y)e^{-x^2/2}e^{xy}=\phi(x-y)$, this is~\eqref{eq:S}.
+
+For~\eqref{eq:D}, note that $Q'(z)=-e^{-z}z^{N-2}/(N-2)!$. Differentiating~\eqref{eq:S} in $x$,
+\begin{multline*}
+\partial_xS_N=-(x-y)\phi(x-y)Q(xy)-\phi(x-y)\,y\,e^{-xy}\frac{(xy)^{N-2}}{(N-2)!}\\
++\phi(y)\,y^{N-1}\frac{e^{-x^2/2}x^{N-2}}{(N-2)!}.
+\end{multline*}
+The last two terms cancel.
+\end{proof}
+
+\begin{lemma}\label{lem:global}
+There is a constant $C$, independent of $N$, such that for all real $x,y$ one has $|S_N(x,y)|\le C$, $|D_N(x,y)|\le |x-y|/(2\sqrt{2\pi})$ and $|\partial_xS_N(x,y)|\le|x-y|/\sqrt{2\pi}$. Moreover $\rho^N_1(x)\le C$, and $\rho^N_2(x,y)\le C|x-y|$ when $|x-y|\le1$.
+\end{lemma}
+
+\begin{proof}
+Since $|\sum_{m\le N-2}(xy)^m/m!|\le e^{|xy|}$,
+\[
+e^{-(x-y)^2/2}|Q(xy)|=e^{-(x^2+y^2)/2}\Bigl|\sum_{m=0}^{N-2}\frac{(xy)^m}{m!}\Bigr|\le e^{-(|x|-|y|)^2/2}\le1 .
+\]
+This bounds the first term of~\eqref{eq:S} and, with~\eqref{eq:D} and $D_N=\frac12\partial_xS_N$, gives the two bounds that contain $|x-y|$. Next, $|J(x)|\le\int_0^\infty e^{-t^2/2}t^{N-2}dt=2^{(N-3)/2}\Gamma(\frac{N-1}{2})$, and the duplication formula for the Gamma function turns this into
+\begin{equation}\label{eq:f}
+|S^e(x,y)|\le f(|y|),\qquad f(r)=\frac{r^{N-1}e^{-r^2/2}}{2^{N/2}\,\Gamma(N/2)} .
+\end{equation}
+Here $f$ is one half of the density of the Euclidean norm of a standard Gaussian vector in $\R^N$. It is largest at $r=\sqrt{N-1}$, where by Stirling's formula it is bounded in $N$. Hence $|S_N|\le C$, and $\rho^N_1(x)=S_N(x,x)$.
+
+For the two-point function,~\eqref{eq:pf} reads
+\[
+\rho_2^N(x,y)=S_N(x,x)S_N(y,y)-S_N(x,y)S_N(y,x)-H_N(x,y)D_N(x,y).
+\]
+By~\eqref{eq:IS} and $|S_N|\le C$, $H_N$ is bounded when $|x-y|\le1$, so the last term is $O(|x-y|)$. The first two terms equal
+\[
+S_N(x,x)\bigl(S_N(y,y)-S_N(x,y)\bigr)+S_N(x,y)\bigl(S_N(x,x)-S_N(y,x)\bigr).
+\]
+Each bracket is an integral of $\partial_1S_N$ over the segment between $x$ and $y$, with the second argument fixed at one end of that segment, so it is $O(|x-y|^2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+The probability that $X_N$ has a real eigenvalue with $|\lambda|>\sqrt N+d$ tends to $0$ as $d\to\infty$, uniformly in $N$.
+\end{lemma}
+
+\begin{proof}
+The distribution of the real eigenvalues is symmetric under $x\mapsto-x$, so it suffices to bound $\int_{\sqrt N+d}^\infty\rho_1^N$. By Lemma~\ref{lem:kernel} and~\eqref{eq:f}, $\rho_1^N(t)\le Q(t^2)/\sqrt{2\pi}+f(t)$ for $t>0$. The integral of $f$ is one half of the probability that the norm of a standard Gaussian vector in $\R^N$ exceeds $\sqrt N+d$, which is at most $e^{-d^2/2}$ by Gaussian concentration, since the mean of the norm is at most $\sqrt N$. Next, $Q(t^2)$ is the probability that a Gamma variable of shape $N-1$ exceeds $t^2$, that is, that the norm of a standard Gaussian vector in $\R^{2N-2}$ exceeds $\sqrt2\,t$. By the same inequality, $Q(t^2)\le e^{-(t-\sqrt N)^2}$ for $t\ge\sqrt N$.
+\end{proof}
+
+\section{Comparison with the bulk}\label{sec:bulk}
+
+\leavevmode\phantomsection\label{def:bulk}
+The \emph{bulk} kernel is
+\begin{gather*}
+S(x,y)=\phi(x-y),\qquad D(x,y)=-\tfrac12(x-y)\phi(x-y),\\
+H(x,y)=\sgn(x-y)\erfc\Bigl(\frac{|x-y|}{\sqrt2}\Bigr),
+\end{gather*}
+and $\rho_m$ denotes the Pfaffian~\eqref{eq:pf} formed with $H,S,D$; it is the correlation function of the bulk limit~\cite{BS09,FN07}. Here $H=\sgn(x-y)+2\int_x^yS(x,t)\,dt$. The density is $\rho_1=1/\sqrt{2\pi}$, and
+\begin{equation}\label{eq:rho2}
+\rho_2(0,u)=\rho_1^2\bigl(1-e^{-u^2}\bigr)+\frac{u}{2}\,\phi(u)\erfc\Bigl(\frac{u}{\sqrt2}\Bigr)=\kappa u\,\bigl(1+O(u)\bigr),\qquad u\downarrow0 .
+\end{equation}
+
+\leavevmode\phantomsection\label{def:Iw}
+For $w>0$ let $\mathcal I_w=[-\sqrt N+w,\sqrt N-w]$.
+
+\begin{lemma}\label{lem:close}
+Fix $c>0$. For $N$ large, $c\log N\le w\le\sqrt N$ and $x,y\in\mathcal I_w$, the differences $S_N-S$, $D_N-D$ and $H_N-H$ at $(x,y)$ are at most $\delta=C\sqrt N\,e^{-w^2/4}$ in absolute value, where $C$ is an absolute constant.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:close}%
+Put $\mathcal R(x,y)=e^{-(x-y)^2/2}\bigl(Q(xy)-1\bigr)$ and $\Lambda=(\sqrt N-w)^2$, and let $\varsigma$ be the probability that a Poisson variable of mean $\Lambda$ is at least $N-1$. We show that $|\mathcal R|\le \varsigma$ on $\mathcal I_w^2$. If $xy\ge0$, then $1-Q(xy)$ is the probability that a Poisson variable of mean $xy\le \Lambda$ is at least $N-1$, hence at most $\varsigma$. If $xy<0$, put $t=-xy\le \Lambda$. Since $N$ is even,
+\[
+|Q(-t)-1|=\int_0^t\frac{e^{\tau}\tau^{N-2}}{(N-2)!}\,d\tau\le\frac{e^{t}t^{N-1}}{(N-1)!},
+\]
+while $e^{-(x-y)^2/2}=e^{-(x^2+y^2)/2}e^{-t}\le e^{-2t}$. So $|\mathcal R|\le e^{-t}t^{N-1}/(N-1)!$, the probability that a Poisson variable of mean $t$ equals $N-1$, which is again at most $\varsigma$ because $t\le\Lambda<N-1$.
+
+A Poisson variable of mean $\Lambda$ is at least $\Lambda+b$ with probability at most $\exp(-b^2/(2(\Lambda+b)))$. Here $\Lambda+b=N-1$ with $b=2w\sqrt N-w^2-1\ge w\sqrt N-1$, and so $\varsigma\le e^{-w^2/4}$ for $N$ large. By~\eqref{eq:f}, and since $(\log f)''\le-1$ with the maximum of $f$ at $\sqrt{N-1}$, we also have $|S^e(x,y)|\le f(|y|)\le Ce^{-(w-1)^2/2}$. Now
+\begin{gather*}
+S_N-S=\frac{\mathcal R}{\sqrt{2\pi}}+S^e,\qquad D_N-D=-\frac{(x-y)\mathcal R}{2\sqrt{2\pi}},\\
+H_N-H=2\int_x^y(S_N-S)(x,t)\,dt,
+\end{gather*}
+which gives the three bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:corr}
+Fix $c>0$ and $m\ge1$. For $N$ large, $c\log N\le w\le\sqrt N$ and distinct $x_1,\dots,x_m\in\mathcal I_w$, $|\rho^N_m-\rho_m|\le C_m\delta^{1/2}$.
+\end{corollary}
+
+\begin{proof}
+Let $A_N$ and $A$ be the two $2m\times 2m$ matrices whose Pfaffians are $\rho^N_m$ and $\rho_m$. Their entries are bounded and differ by at most $\delta$, so $|\det A_N-\det A|\le C_m\delta$. Since $\Pf^2=\det$ and both Pfaffians are nonnegative, $|\Pf A_N-\Pf A|^2\le|\det A_N-\det A|$.
+\end{proof}
+
+\subsection*{Hole probabilities}
+\leavevmode\phantomsection\label{def:F}
+For a finite union $B$ of bounded intervals let $P_N(B)$ be the probability that $X_N$ has no real eigenvalue in $B$, and let
+\[
+F(B)=\sum_{m\ge0}\frac{(-1)^m}{m!}\int_{B^m}\rho_m ,
+\]
+the corresponding probability for the bulk limit; the series converges because $\rho_m\le (2m)^{m/2}C^m$ by Hadamard's inequality. We compare these quantities through finite matrices. \phantomsection\label{def:T}Let $h>0$, let $z_1,\dots,z_\ell$ be the points of $h(\mathbb Z+\frac12)$ in $B$, and let $T_h$ be the $2\ell\times2\ell$ matrix with blocks $hT(z_i,z_j)$, where
+\[
+T(x,y)=\begin{pmatrix}S(y,x)&-D(x,y)\\ H(x,y)&S(x,y)\end{pmatrix}.
+\]
+Define $T_{N,h}$ in the same way from $H_N,S_N,D_N$. Let $\mathsf J$ be block diagonal with blocks $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, and let $\mathsf K$ be the matrix in~\eqref{eq:pf}, formed with the bulk kernel at the points $z_i$. Expanding the Pfaffian over sets of blocks gives
+\[
+F_h:=\Pf(\mathsf J-h\mathsf K)=\sum_{m\ge0}(-h)^m\sum_{i_1<\dots<i_m}\rho_m(z_{i_1},\dots,z_{i_m}),
+\]
+and $F_h^2=\det(I-T_h)$. As $h\to0$, $F_h\to F(B)$ by dominated convergence. The same holds at finite $N$, with limit $P_N(B)$. Note that $\tr T_h=2h\sum_i\rho_1(z_i)\ge0$, and likewise for $T_{N,h}$.
+
+\begin{lemma}\label{lem:det}
+For square matrices $A,B$ of the same size put $\det_2(I-A)=\det(I-A)e^{\tr A}$, and let $\|A\|$ be the Hilbert--Schmidt norm. Then $|\det_2(I-A)|\le e^{\|A\|^2/2}$ and
+\[
+|\det\nolimits_2(I-B)-\det\nolimits_2(I-A)|\le\|B-A\|\exp\Bigl(\tfrac12\bigl(\max(\|A\|,\|B\|)+1\bigr)^2\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:det}%
+The eigenvalues $\mu$ of $\mathsf M=(I-A)^*(I-A)$ are nonnegative and satisfy $\mu\le e^{\mu-1}$, so $\det \mathsf M\le e^{\tr(\mathsf M-I)}$. As $\tr(\mathsf M-I)=-2\,{\rm Re}\tr A+\|A\|^2$, this is the first bound. For the second, we may assume $A\ne B$. The function $z\mapsto\det_2(I-A-z(B-A))$ is entire. For $t\in[0,1]$ apply Cauchy's estimate on the circle of radius $1/\|B-A\|$ about $t$; on it $\|A+z(B-A)\|\le\max(\|A\|,\|B\|)+1$. Hence the derivative at $t$ is at most $\|B-A\|\exp(\frac12(\max(\|A\|,\|B\|)+1)^2)$ in absolute value.
+\end{proof}
+
+\begin{lemma}\label{lem:hole}
+Fix $c>0$. Let $N$ be large, $c\log N\le w\le\sqrt N$, and let $B\subset\mathcal I_w$ be a finite union of intervals of total length $|B|\le L\le N$. Then
+\[
+|P_N(B)-F(B)|\le e^{C(L+1)}\,\delta^{1/2},
+\]
+with $\delta$ as in Lemma~\ref{lem:close}.
+\end{lemma}
+
+\begin{proof}
+The entries of $T(x,y)$ are bounded by $Ce^{-(x-y)^2/4}$. Hence $\|T_h\|^2\le C(L+1)$ for all small $h$. By Lemma~\ref{lem:close}, $\|T_{N,h}-T_h\|\le C(L+1)\delta$ and $|\tr T_{N,h}-\tr T_h|\le C(L+1)\delta$, and the right sides are less than $1$ for $N$ large. Write $\det(I-T_h)=\det_2(I-T_h)e^{-\tr T_h}$ and similarly for $T_{N,h}$. Both traces are nonnegative, so Lemma~\ref{lem:det} gives
+\[
+\bigl|\det(I-T_{N,h})-\det(I-T_h)\bigr|\le e^{C'(L+1)}\delta .
+\]
+Let $h\to0$: then $|P_N(B)^2-F(B)^2|\le e^{C'(L+1)}\delta$. Since $P_N(B),F(B)\ge0$, we have $|P_N(B)-F(B)|^2\le|P_N(B)^2-F(B)^2|$.
+\end{proof}
+
+\begin{lemma}\label{lem:factor}
+Let $B_1,\dots,B_k$ be finite unions of intervals whose mutual distances are at least $d\ge1$, with total length at most $L$. Then
+\[
+\Bigl|F\Bigl(\bigcup_iB_i\Bigr)-\prod_{i=1}^kF(B_i)\Bigr|\le e^{C(L+1)}e^{-d^2/8},
+\]
+where $C$ depends only on $k$.
+\end{lemma}
+
+\begin{proof}
+Take $T_h$ for $B=\bigcup B_i$ and let $T_h^0$ be obtained from it by deleting the blocks that join points of different sets $B_i$. Then $\det(I-T^0_h)$ is the product of the determinants belonging to the $B_i$, and $\tr T^0_h=\tr T_h\ge0$. For $|x-y|\ge d$ the entries of $T(x,y)$ are at most $Ce^{-d^2/4}$, so $\|T_h-T^0_h\|^2\le C(L+1)^2e^{-d^2/2}$, while $\|T_h\|,\|T^0_h\|\le C\sqrt{L+1}$. Lemma~\ref{lem:det} gives $|\det(I-T_h)-\det(I-T_h^0)|\le e^{C'(L+1)}e^{-d^2/4}$. Letting $h\to0$ we get the same bound for $|F(B)^2-\prod_i F(B_i)^2|$, and we conclude as in Lemma~\ref{lem:hole}.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:ftz}
+The bulk limit is translation invariant; let $F(s)=F([0,s])$. The input on long holes is~\cite[Corollary~7, eq.~(34), with $p=\frac12$ and $t=\frac12$]{FTZ22}, applied to the real Ginibre ensemble as in~\cite[Section~3.5]{FTZ22}:
+\begin{equation}\label{eq:ftz}
+F(s)=\exp\bigl(-\theta s+c_b+o(1)\bigr),\qquad s\to\infty .
+\end{equation}
+In particular $F(s)\le Ce^{-\theta s}$ for all $s\ge0$.
+
+\section{The smallest gaps}\label{sec:min}
+
+\leavevmode\phantomsection\label{def:v}
+Set $v=\sqrt N-N^{3/10}$, so that $[-v,v]=\mathcal I_w$ with $w=N^{3/10}$. On this window the number $\delta$ of Lemma~\ref{lem:close} is at most $e^{-N^{3/5}/8}$ for $N$ large.
+
+\begin{lemma}\label{lem:forest}
+For every $m$ there is $C_m$ with the following property. Let $x_1,\dots,x_m\in[-v,v]$ be distinct, and let $\mathcal F$ be a forest on $\{1,\dots,m\}$ such that $|x_i-x_j|\le1$ for each of its edges $ij$. Then, for $N$ large,
+\[
+\rho^N_m(x_1,\dots,x_m)\le C_m\prod_{ij\in\mathcal F}|x_i-x_j| .
+\]
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:forest}%
+We first check that $\partial_yS_N$, $\partial_xD_N$ and $\partial_x\partial_yD_N$ are bounded on $[-v,v]^2$ uniformly in $N$. Let $\mathcal R$ be as in the proof of Lemma~\ref{lem:close} and put $\gamma(x,y)=e^{-(x^2+y^2)/2}(xy)^{N-2}/(N-2)!$. Then
+\[
+\partial_x\mathcal R=-(x-y)\mathcal R-y\,\gamma,\qquad\partial_y\mathcal R=(x-y)\mathcal R-x\,\gamma,
+\]
+and $|\gamma|\le e^{-|xy|}|xy|^{N-2}/(N-2)!$. Since $|xy|\le v^2<N-2$, this Poisson weight and the similar ones arising from the derivatives of $\gamma$ are at most $e^{-cN^{3/5}}$ for a constant $c>0$. Hence $\mathcal R$ and its derivatives of order at most two are $O(N^{a}e^{-cN^{3/5}})$ for some constant $a$. Also
+\[
+\partial_yS^e(x,y)=\frac{J(x)}{\sqrt{2\pi}\,(N-2)!}\,e^{-y^2/2}y^{N-2}(N-1-y^2),
+\]
+and as in~\eqref{eq:f} this is at most $N|y|^{N-2}e^{-y^2/2}/(2^{N/2}\Gamma(N/2))\le Nf(v)/v$ for $|y|\le v$, which is exponentially small. The bulk functions have bounded derivatives, so the claim follows.
+
+Root every tree of $\mathcal F$, and for a vertex $c$ with parent $p$ put $\xi_c=x_c-x_p$. Call the two rows of the matrix in~\eqref{eq:pf} that belong to $x_j$ its $H$-row and its $D$-row. Taking the vertices in order of decreasing depth, subtract from the $D$-row of $c$ the $D$-row of $p$ and divide by $\xi_c$, and do the same with the columns. The Pfaffian is multiplied by $1/\xi_c$ at each step, so $\rho^N_m=\prod_c\xi_c\cdot\Pf A'$ for the resulting antisymmetric matrix $A'$. An entry of $A'$ in the new $D$-row of $c$ and the $H$-column of any $x_j$ is $-\bigl(S_N(x_j,x_c)-S_N(x_j,x_p)\bigr)/\xi_c$. In the $D$-column of a root $x_j$ it is $\bigl(D_N(x_c,x_j)-D_N(x_p,x_j)\bigr)/\xi_c$, and in the new $D$-column of another vertex $c'$ with a parent it is a mixed second difference of $D_N$ divided by $\xi_c\xi_{c'}$. By the mean value theorem these are bounded by the derivatives above. All other entries are entries of the original matrix or of the kinds just described, up to sign, and $S_N$, $D_N$, $H_N$ are bounded on the window by Lemma~\ref{lem:close}. So $\Pf A'$ is bounded by a constant depending on $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+\leavevmode\phantomsection\label{def:thmone}%
+Take disjoint intervals $E_r=(\alpha_r,\beta_r]\subset(0,\infty)$, $1\le r\le R$, put $\bar\beta=\max_r\beta_r$ and $\varepsilon=(\bar\beta/(\kappa\sqrt N))^{1/2}$, and let $U_r=\{u>0:\kappa\sqrt Nu^2\in E_r\}$. Let $Z_r$ be the number of pairs $i<j$ with $\lambda_i,\lambda_j\in[-v,v]$ and $\lambda_j-\lambda_i\in U_r$.
+
+\emph{Pairs and gaps.} The expected number of triples of eigenvalues in $[-v,v]$ with two of the three distances at most $\varepsilon$ is, by Lemma~\ref{lem:forest} applied to the corresponding path, at most $C\,v\,\varepsilon^4=O(N^{-1/2})$. The expected number of pairs at distance at most $\varepsilon$ with one point $x$ satisfying $v<|x|\le\sqrt N+\log N$ is, by Lemma~\ref{lem:global}, at most $C(N^{3/10}+\log N)\,\varepsilon^2=O(N^{-1/5})$. By Lemma~\ref{lem:tail} there is no eigenvalue with $|x|>\sqrt N+\log N$, with probability tending to one. Hence, with probability tending to one, every pair at distance at most $\varepsilon$ lies in $[-v,v]$ and no two such pairs share a point. On this event such pairs are pairs of consecutive eigenvalues, and $Z_r$ is the number of gaps $g$ with $\kappa\sqrt Ng^2\in E_r$.
+
+\emph{Factorial moments.} Fix $k_1,\dots,k_R$ and put $k=\sum_r k_r$. The product $\prod_r(Z_r)_{k_r}$ of falling factorials counts ordered $k$-tuples of distinct pairs, the first $k_1$ with distance in $U_1$, and so on. Consider first the tuples in which some pairs share a point. The pairs are the edges of a graph on $q<2k$ points with $\tau$ components. Each component has at least two points and at least one has more, so $q>2\tau$. By Lemma~\ref{lem:forest} applied to a spanning forest of the graph, which has $q-\tau$ edges, the expected number of such tuples is
+\[
+O\bigl(v^{\tau}\varepsilon^{2(q-\tau)}\bigr)=O\bigl(N^{(2\tau-q)/2}\bigr)=O(N^{-1/2}).
+\]
+The remaining tuples have expectation
+\[
+\int\rho^N_{2k}(x_1,x_1+u_1,\dots,x_k,x_k+u_k)\,dx\,du,
+\]
+over $u_m$ in the set $U_r$ attached to the index $m$ and $x_m,x_m+u_m\in[-v,v]$. Where two of the $x_m$ are within $\log N$ of each other, Lemma~\ref{lem:forest} with the $k$ edges joining $x_m$ to $x_m+u_m$ bounds the integrand by $C\prod u_m$; this region contributes $O(v^{k-1}\log N\cdot\varepsilon^{2k})=O(N^{-1/2}\log N)$. Elsewhere the points belonging to different pairs are at distance at least $\frac12\log N$. There Corollary~\ref{cor:corr} replaces $\rho^N_{2k}$ by $\rho_{2k}$ with an error $e^{-cN^{3/5}}$. In the matrix of $\rho_{2k}$ the entries joining different pairs are $O(e^{-(\log N)^2/16})$, and replacing them by zero changes the determinant by at most a constant times this; the Pfaffian of the new matrix is $\prod_m\rho_2(0,u_m)\ge0$. So, as in the proof of Corollary~\ref{cor:corr}, $\rho_{2k}=\prod_m\rho_2(0,u_m)+O(e^{-(\log N)^2/32})$. The errors vanish after integration. Finally, by~\eqref{eq:rho2},
+\[
+\int_{U_r}\rho_2(0,u)\,du=\frac{\kappa}{2}\Bigl(\frac{\beta_r-\alpha_r}{\kappa\sqrt N}\Bigr)(1+o(1))=\frac{\beta_r-\alpha_r}{2\sqrt N}(1+o(1)),
+\]
+and the region of $x$ has volume $(2\sqrt N)^k(1+o(1))$. Hence
+\[
+\E\prod_r(Z_r)_{k_r}\to\prod_r(\beta_r-\alpha_r)^{k_r}.
+\]
+These are the factorial moments of independent Poisson variables with means $\beta_r-\alpha_r$, and they determine that law. With the first step this proves convergence of the point process. The other assertions follow: $N^{1/4}g_{\min}>x$ means that there is no point in $(0,\kappa x^2]$, and the $k$th smallest gap exceeds a level exactly when there are fewer than $k$ points below it.
+\end{proof}
+
+\section{The largest gaps}\label{sec:max}
+
+\leavevmode\phantomsection\label{def:sN}
+For $x\in\R$ put $s(x)=(a_N+x)/\theta$, so that
+\begin{equation}\label{eq:scale}
+2\sqrt N\,\theta\,e^{c_b-\theta s(x)}=e^{-x}.
+\end{equation}
+Note that $s(x)=(1+o(1))\log N/(2\theta)$. \phantomsection\label{def:cells}Fix $\eta\in(0,1)$, let $I_j=[j\eta,(j+1)\eta)$ for $j\in\mathbb Z$, and call $I_j$ a \emph{cell} if it is contained in $[-v,v]$. For $s>2\eta$ let $Y_j(s)$ be the indicator of the event that $I_j$ contains an eigenvalue and $((j+1)\eta,j\eta+s]$ contains none, and let $W(s)=\sum_jY_j(s)$, the sum over all cells. Each $Y_j(s)$ is nonincreasing in $s$. Let $G(s)$ be the number of gaps longer than $s$ whose left endpoint lies in a cell.
+
+\begin{lemma}\label{lem:sandwich}
+Let $s=s(x)$ and let $\mathcal E$ be the event that the largest eigenvalue $\lambda_n$ lies in a cell. Then $\Prb(\mathcal E)\to0$, $G(s)\le W(s)$, and $W(s+\eta)\le G(s)$ outside $\mathcal E$.
+\end{lemma}
+
+\begin{proof}
+On $\mathcal E$ the interval $(v,v+\log N]$ contains no eigenvalue. It lies in $\mathcal I_w$ with $w=N^{3/10}-\log N$, so Lemma~\ref{lem:hole} and~\eqref{eq:ftz} give $\Prb(\mathcal E)\le CN^{-\theta}+o(1)$.
+
+If $\lambda\in I_j$ is the left endpoint of a gap longer than $s$, then $((j+1)\eta,j\eta+s]\subset(\lambda,\lambda+s]$, so $Y_j(s)=1$. Since $s>\eta$, a cell contains at most one such left endpoint. Hence $G(s)\le W(s)$. Conversely let $Y_j(s+\eta)=1$, let $\lambda$ be the largest eigenvalue in $I_j$, and suppose $\lambda\ne\lambda_n$. The next eigenvalue is almost surely larger than $j\eta+s+\eta$, and $\lambda<(j+1)\eta$. So the gap after $\lambda$ is longer than $s$.
+\end{proof}
+
+\begin{lemma}\label{lem:edge}
+For every $x\in\R$, the probability that some gap longer than $s=s(x)$ has its left endpoint outside all cells tends to $0$.
+\end{lemma}
+
+\begin{proof}
+The cells cover $[-v+\eta,v-\eta]$. Let $(\lambda,\lambda')$ be a gap longer than $s$ with $\lambda$ outside this interval. We show that each of the following three cases has probability tending to $0$: $\lambda> v-\eta$; $\lambda'\le-v+\eta$; and $\lambda<-v+\eta<\lambda'$. The second is the reflection of the first under $x\mapsto-x$.
+
+In the third case, since $\lambda'-\lambda>s$, one of the intervals $(-v+\eta-s/2,-v+\eta]$ and $(-v+\eta,-v+\eta+s/2]$ contains no eigenvalue. Both lie in $\mathcal I_w$ with $w=N^{3/10}-s$, so by Lemma~\ref{lem:hole} and~\eqref{eq:ftz} each is empty with probability $O(N^{-1/4})+o(1)$.
+
+It remains to treat $\lambda> v-\eta$, and we distinguish the position of $\lambda$.
+
+\emph{(a)} $\lambda>\sqrt N-s/2$. Then $\lambda'>\sqrt N+s/2$, and Lemma~\ref{lem:tail} applies.
+
+\emph{(b)} $v-\eta<\lambda\le\sqrt N-2s$. Put $z=\lceil\lambda\rceil$. The interval $[z,z+s-1]$ lies in the gap and in $\mathcal I_s$. There are $O(N^{3/10})$ possible integers $z$. By Lemma~\ref{lem:hole} with $w=s$ and $L=s$, and~\eqref{eq:ftz}, each interval is empty with probability at most $CN^{-1/2}$ plus a term smaller than any power of $N$. The sum is $O(N^{-1/5})$.
+
+\emph{(c)} $\sqrt N-2s<\lambda\le\sqrt N-s/2$. Now $[z,z+s/4-1]$, with $z=\lceil\lambda\rceil$, lies in the gap and in $\mathcal I_{s/4}$. There are $O(\log N)$ choices of $z$, and each interval is empty with probability $O(N^{-1/8})$ up to a term smaller than any power of $N$.
+
+In (b) and (c) the error term of Lemma~\ref{lem:hole} is indeed smaller than any power of $N$: it is $e^{C(s+1)}\delta^{1/2}$ with $\delta$ of size $\sqrt Ne^{-w^2/4}$ and $w\ge s/4\ge\log N/(10\theta)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}]
+\leavevmode\phantomsection\label{def:thmtwo}%
+Take the intervals $(x_r,y_r]$ of the statement and put
+\[
+W_r=W(s(x_r))-W(s(y_r)),\qquad G_r=G(s(x_r))-G(s(y_r)),
+\]
+where the second term is $0$ if $y_r=\infty$. Then $W_r=\sum_jZ^r_j$ with $Z^r_j=Y_j(s(x_r))-Y_j(s(y_r))\in\{0,1\}$, where again the second term is $0$ if $y_r=\infty$. For a given cell at most one of the $Z^r_j$, $1\le r\le R$, equals $1$, because the intervals are disjoint. We first find the limit of the joint factorial moments
+\[
+\E\prod_r(W_r)_{k_r}=\sum\E\prod_{m=1}^kZ^{r(m)}_{j_m},
+\]
+where $k=\sum_r k_r$, the sum is over ordered $k$-tuples of distinct cells $I_{j_1},\dots,I_{j_k}$, and $r(m)$ equals $1$ for the first $k_1$ indices, $2$ for the next $k_2$, and so on. Let $M$ be the number of cells, so $M=(2\sqrt N/\eta)(1+o(1))$, and let $s=\min_rs(x_r)$; all finite levels $s(x_r)$, $s(y_r)$ lie in $[s,s+C_0]$ for a constant $C_0$.
+
+\leavevmode\phantomsection\label{def:cluster}%
+Note that $Z^r_j\le Y_j(s)$. Sort the cell indices of a tuple as $i_1<\dots<i_k$. If $(i_{l+1}-i_l)\eta\le s-\eta$ for some $l$, then $I_{i_{l+1}}$ lies, up to an endpoint, in the set that $Y_{i_l}(s)$ requires to be empty, so $\prod_l Y_{i_l}(s)=0$ almost surely. Assume now that all these differences exceed $s-\eta$, and call a maximal run with $(i_{l+1}-i_l)\eta<3s/2$ a \emph{cluster}. Let $\mathsf c$ be the number of clusters. All the intervals used below lie in $[-v,v+s+C_0]$, hence in $\mathcal I_w$ with $w=N^{3/10}-s-C_0$, so Lemma~\ref{lem:hole} applies to them.
+
+\leavevmode\phantomsection\label{def:K2}%
+\emph{Tuples with $\mathsf c<k$.} For the first cell $i$ of each cluster let $K_i=((i+1)\eta,i\eta+s]$, and for every other cell let $K_i=(i\eta+s/2,i\eta+s]$. Then $\prod_l Y_{i_l}(s)$ is at most the indicator that $\bigcup_l K_{i_l}$ contains no eigenvalue, and the sets $K_{i_l}$ are at mutual distance at least $s/2-\eta$. By Lemmas~\ref{lem:hole} and~\ref{lem:factor}, with $L\le ks$,
+\[
+\E\prod_lY_{i_l}(s)\le\prod_lF(|K_{i_l}|)+O(N^{-A})
+\]
+for every fixed $A$, since both error terms are at most $e^{O(\log N)-c(\log N)^2}$. By~\eqref{eq:ftz} the product is $O\bigl(N^{-\mathsf c/2}N^{-(k-\mathsf c)/4}\bigr)$. The number of tuples with $\mathsf c$ clusters is $O\bigl(M^{\mathsf c}(\log N)^{k-\mathsf c}\bigr)$. So these tuples contribute
+\[
+O\bigl((\log N)^{k-\mathsf c}N^{-(k-\mathsf c)/4}\bigr)+o(1)=o(1).
+\]
+
+\leavevmode\phantomsection\label{def:chi}%
+\emph{Tuples with $\mathsf c=k$.} Let $\chi(B)$ be the indicator that $B$ contains no eigenvalue. Then
+\[
+Y_j(t)=\chi\bigl(((j+1)\eta,j\eta+t]\bigr)-\chi\bigl([j\eta,j\eta+t]\bigr)
+\]
+almost surely, so each $Z^{r}_j$ is a signed sum of at most four such indicators, of intervals contained in $[j\eta,j\eta+s+C_0]$. For different cells of the tuple these hulls are at distance at least $s/2-C_0\ge s/4$. Expand the product, use $\chi(B)\chi(B')=\chi(B\cup B')$, and apply Lemmas~\ref{lem:hole} and~\ref{lem:factor} to each term. Recombining the factors gives
+\[
+\E\prod_{m=1}^kZ^{r(m)}_{j_m}=\prod_{m=1}^kp_{r(m)}+O(N^{-A}),
+\]
+\[
+p_r=\bigl[F(s(x_r)-\eta)-F(s(x_r))\bigr]-\bigl[F(s(y_r)-\eta)-F(s(y_r))\bigr],
+\]
+with the second bracket omitted if $y_r=\infty$. By~\eqref{eq:ftz} and~\eqref{eq:scale},
+\[
+M\,p_r\to\mu_r(\eta)=\bigl(e^{-x_r}-e^{-y_r}\bigr)\frac{e^{\theta\eta}-1}{\theta\eta}.
+\]
+There are $M^k(1+o(1))$ ordered tuples with $\mathsf c=k$. Hence $\E\prod_r(W_r)_{k_r}\to\prod_r\mu_r(\eta)^{k_r}$, and therefore $(W_1,\dots,W_R)$ converges in distribution to independent Poisson variables with means $\mu_r(\eta)$.
+
+\emph{From cells to gaps.} \phantomsection\label{def:Delta}Note that $s(x)+\eta=s(x+\theta\eta)$, and put $\Delta(x)=W(s(x))-W(s(x+\theta\eta))\ge0$, with $\Delta(\infty)=0$. By Lemma~\ref{lem:sandwich}, outside $\mathcal E$,
+\[
+|G_r-W_r|\le\Delta(x_r)+\Delta(y_r).
+\]
+By the case $k=1$ above,
+\[
+\lim_N\E\,\Delta(x)=\bigl(e^{-x}-e^{-x-\theta\eta}\bigr)\frac{e^{\theta\eta}-1}{\theta\eta}=:b_\eta(x),
+\]
+which tends to $0$ with $\eta$. By Lemma~\ref{lem:edge}, the numbers $N_r=\#\{i<n:\theta g_i-a_N\in(x_r,y_r]\}$ equal $G_r$ with probability tending to one. Hence
+\[
+\limsup_N\Prb\bigl((N_1,\dots,N_R)\ne(W_1,\dots,W_R)\bigr)\le\sum_r\bigl(b_\eta(x_r)+b_\eta(y_r)\bigr),
+\]
+with $b_\eta(\infty)=0$. Letting $N\to\infty$ and then $\eta\to0$ gives the Poisson limit for $(N_1,\dots,N_R)$. The Gumbel law is the case of no points in $(x,\infty)$, and the $k$th largest gap is at most $s(x)$ exactly when there are fewer than $k$ points in $(x,\infty)$.
+\end{proof}
+
+\section*{Open problems}\label{sec:open}
+
+\begin{problem}
+Do Theorems~\ref{thm:min} and~\ref{thm:max} hold when $N$ is odd? The proof stops at Lemma~\ref{lem:kernel}: for odd $N$ the Pfaffian formulas carry an additional term, see~\cite[Remark~2.3]{BF23}, and the identities~\eqref{eq:S} and~\eqref{eq:D}, with the estimates of Lemma~\ref{lem:close} that rest on them, would have to be established again.
+\end{problem}
+
+\begin{problem}
+Find the limit of the smallest distances between eigenvalues of $X_N$ in regions that meet the real axis, where real and non-real eigenvalues both contribute. Lopatto and Meeker~\cite{LM24} treat regions away from the axis. Lemmas~\ref{lem:close} and~\ref{lem:forest} control correlations of real eigenvalues only, and here correlations involving points close to the axis are needed as well.
+\end{problem}
+
+\begin{problem}
+For the elliptic real Ginibre ensemble with a fixed correlation $\tau\in(0,1)$ between the entries $(i,j)$ and $(j,i)$, find the limit laws of the extreme gaps between real eigenvalues. The cancellation that gives~\eqref{eq:D} uses the Ginibre weight, so the comparison of Lemma~\ref{lem:close} is not available.
+\end{problem}
+
+\begin{problem}
+Do the limit laws hold for matrices with independent non-Gaussian entries whose first moments agree with the normal ones? Every step above starts from the Pfaffian formula~\eqref{eq:pf}, which is special to the Gaussian case.
+\end{problem}
+
+\begin{problem}
+How fast does the law of $\theta g_{\max}-a_N$ approach the Gumbel law? The proof gives no rate, because~\eqref{eq:ftz} is used with an error $o(1)$ of unspecified size and the cell width $\eta$ is sent to $0$ after $N\to\infty$.
+\end{problem}
+
+\section*{Funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The project also acknowledges computational resources provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration.
+
+\section*{Code and data availability}
+
+The sampling, analysis and plotting programs for Figure~\ref{fig:sim} are in the folder \texttt{code} of the repository \url{https://github.com/yspennstate/ginoe-extreme-gaps}. The samples are regenerated from the seeds set in the sampling program. Math Brain, a shared memory in which claims and proofs are recorded and looked up, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{\large Declaration of generative AI use}
+
+Claude (Anthropic) wrote the proofs, programs and text of this paper under the author's direction. In July 2026 Claude agents arrived at the statements of Theorems~\ref{thm:min} and~\ref{thm:max}, wrote a first proof of them, and wrote and ran the programs behind Figure~\ref{fig:sim}. In December 2026 Claude Sonnet 5.6 agents wrote the arguments and the text given here, and a separate Claude Sonnet 5.6 agent read the proofs. No proof assistant was used.
+
+The finite kernel is due to Forrester and Nagao~\cite{FN07} and to Borodin and Sinclair~\cite{BS09}. The leading decay of the gap probability is due to Forrester~\cite{For15}. The two-term form was derived non-rigorously by Forrester from a formula of Derrida and Zeitak~\cite{DZ96} and proved by FitzGerald, Tribe and Zaboronski~\cite{FTZ22}. The study of extreme gaps in random matrices goes back, for the ensembles treated here, to the work of Ben Arous and Bourgade~\cite{BAB13}. The author takes full responsibility for the content.
+
+\section*{Acknowledgments}
+
+This research forms part of the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}, on which the AI agents OpenAI Codex and Claude (Anthropic) work. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\begin{thebibliography}{99}
+
+\bibitem{BAB13} G.~Ben Arous and P.~Bourgade, \emph{Extreme gaps between eigenvalues of random matrices}, Ann. Probab. \textbf{41} (2013), 2648--2681. \url{https://arxiv.org/abs/1010.1294}
+
+\bibitem{BS09} A.~Borodin and C.~D.~Sinclair, \emph{The Ginibre ensemble of real random matrices and its scaling limits}, arXiv:0805.2986, 2008.
+
+\bibitem{BF23} S.-S.~Byun and P.~J.~Forrester, \emph{Progress on the study of the Ginibre ensembles II: GinOE and GinSE}, arXiv:2301.05022, 2023.
+
+\bibitem{DZ96} B.~Derrida and R.~Zeitak, \emph{Distribution of domain sizes in the zero temperature Glauber dynamics of the one-dimensional Potts model}, Phys. Rev. E \textbf{54} (1996), 2513--2525. \url{https://doi.org/10.1103/PhysRevE.54.2513}
+
+\bibitem{FTZ22} W.~FitzGerald, R.~Tribe and O.~Zaboronski, \emph{Asymptotic expansions for a class of Fredholm Pfaffians and interacting particle systems}, arXiv:2107.14504, 2021.
+
+\bibitem{For15} P.~J.~Forrester, \emph{Diffusion processes and the asymptotic bulk gap probability for the real Ginibre ensemble}, J. Phys. A: Math. Theor. \textbf{48} (2015), 324001. \url{https://arxiv.org/abs/1306.4106}
+
+\bibitem{FN07} P.~J.~Forrester and T.~Nagao, \emph{Eigenvalue statistics of the real Ginibre ensemble}, Phys. Rev. Lett. \textbf{99} (2007), 050603. \url{https://arxiv.org/abs/0706.2020}
+
+\bibitem{LM24} P.~Lopatto and M.~Meeker, \emph{Smallest gaps between eigenvalues of real Gaussian matrices}, arXiv:2403.09521, 2024.
+
+\bibitem{LO25} P.~Lopatto and M.~Otto, \emph{Maximum gap in complex Ginibre matrices}, arXiv:2501.04611, 2025.
+
+\bibitem{Mor26} P.~Moreillon, \emph{Largest bulk gap of the complex Ginibre ensemble}, arXiv:2608.20101, 2026.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24156239}
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+%NOTATION-BEGIN
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}p{0.09\linewidth}p{0.07\linewidth}@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$N$ & matrix size, an even integer & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:G]{\pageref*{def:G}}\\[3pt]
+$X_N$ & $N\times N$ matrix with independent $N(0,1)$ entries & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:G]{\pageref*{def:G}}\\[3pt]
+$\lambda_i$, $n$, $\lambda$, $\lambda'$ & real eigenvalues in increasing order and their number; the ends of one gap in proofs & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:G]{\pageref*{def:G}}\\[3pt]
+$g_i$, $g_{\min}$, $g_{\max}$ & gaps between consecutive real eigenvalues, the smallest and the largest & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:G]{\pageref*{def:G}}\\[3pt]
+$g^{(k)}$ & $k$th largest gap & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:max]{\pageref*{thm:max}}\\[3pt]
+$\kappa$, $\theta$, $\zeta$ & the constants $1/(2\sqrt{2\pi})$ and $\zeta(3/2)/(2\sqrt{2\pi})$; Riemann zeta function & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:kappa]{\pageref*{def:kappa}}\\[3pt]
+$c_b$ & constant of the bulk gap probability & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:kappa]{\pageref*{def:kappa}}\\[3pt]
+$\delta_x$ & unit point mass, in the point processes & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:min]{\pageref*{thm:min}}\\[3pt]
+$a_N$ & centring of the largest gaps & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:aN]{\pageref*{def:aN}}\\[3pt]
+$x_r$, $y_r$, $R$ & end points and number of the intervals for the largest gaps & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:max]{\pageref*{thm:max}}\\[3pt]
+$\Prb$, $\E$ & probability and expectation & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:min]{\pageref*{thm:min}}\\[3pt]
+$\rho^N_m$, $\Pf$ & correlation functions of the real eigenvalues; Pfaffian & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[def:K]{\pageref*{def:K}}\\[3pt]
+$H_N$, $I_N$, $S_N$, $D_N$, $\sgn$ & entries of the finite kernel; sign function & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[def:K]{\pageref*{def:K}}\\[3pt]
+$\phi$, $Q$, $J$ & standard normal density, truncated exponential, incomplete moment integral & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[def:Q]{\pageref*{def:Q}}\\[3pt]
+$S^e$ & edge term in $S_N$ & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[lem:kernel]{\pageref*{lem:kernel}}\\[3pt]
+$A_k$, $\nu$ & even moment integrals and the number $N/2-1$, in one proof & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[lem:kernel]{\pageref*{lem:kernel}}\\[3pt]
+$f$, $\Gamma$ & bound for $S^e$; Gamma function & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[eq:f]{\pageref*{eq:f}}\\[3pt]
+$C$, $C'$, $C_m$, $c$ & positive constants that do not depend on $N$ & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[lem:global]{\pageref*{lem:global}}\\[3pt]
+$d$ & distance beyond the edge of the spectrum, and between sets & \hyperref[sec:kernel]{\S\ref*{sec:kernel}} & \hyperref[lem:tail]{\pageref*{lem:tail}}\\[3pt]
+$S$, $D$, $H$ & entries of the bulk kernel & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:bulk]{\pageref*{def:bulk}}\\[3pt]
+$\rho_m$, $\erfc$ & bulk correlation functions; complementary error function & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:bulk]{\pageref*{def:bulk}}\\[3pt]
+$\mathcal I_w$, $w$ & window at distance $w$ inside $\pm\sqrt N$ & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:Iw]{\pageref*{def:Iw}}\\[3pt]
+$\delta$ & bound for the distance between the finite and the bulk kernel & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[lem:close]{\pageref*{lem:close}}\\[3pt]
+$\mathcal R$, $\Lambda$, $\varsigma$ & kernel correction, a Poisson mean and a Poisson tail, in one proof & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:close]{\pageref*{def:close}}\\[3pt]
+$A_N$, $A$ & the matrices of $\rho^N_m$ and $\rho_m$ & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[cor:corr]{\pageref*{cor:corr}}\\[3pt]
+$B$, $B_i$, $L$ & finite unions of intervals and a bound for their total length & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:F]{\pageref*{def:F}}\\[3pt]
+$P_N(B)$, $F(B)$ & probability of no eigenvalue in $B$, finite and bulk & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:F]{\pageref*{def:F}}\\[3pt]
+$h$, $z_i$, $\ell$ & mesh, mesh points and their number & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:T]{\pageref*{def:T}}\\[3pt]
+$T$, $T_h$, $T_{N,h}$ & matrix kernel and its discretisations & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:T]{\pageref*{def:T}}\\[3pt]
+$\mathsf J$, $\mathsf K$, $F_h$ & block symplectic matrix, kernel matrix and discretised hole probability & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:T]{\pageref*{def:T}}\\[3pt]
+$\det_2$, $\tr$, $\|\cdot\|$ & regularised determinant, trace, Hilbert--Schmidt norm & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[lem:det]{\pageref*{lem:det}}\\[3pt]
+$\mathsf M$, $\mu$ & a positive matrix and its eigenvalues, in one proof & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:det]{\pageref*{def:det}}\\[3pt]
+$F(s)$ & bulk probability that $[0,s]$ is empty & \hyperref[sec:bulk]{\S\ref*{sec:bulk}} & \hyperref[def:ftz]{\pageref*{def:ftz}}\\[3pt]
+$v$ & the number $\sqrt N-N^{3/10}$ & \hyperref[sec:min]{\S\ref*{sec:min}} & \hyperref[def:v]{\pageref*{def:v}}\\[3pt]
+$\mathcal F$, $\xi_c$, $A'$ & a forest, the differences along its edges, the reduced matrix & \hyperref[sec:min]{\S\ref*{sec:min}} & \hyperref[lem:forest]{\pageref*{lem:forest}}\\[3pt]
+$\gamma$ & Gaussian times a power term, in the derivative bounds & \hyperref[sec:min]{\S\ref*{sec:min}} & \hyperref[def:forest]{\pageref*{def:forest}}\\[3pt]
+$E_r$, $\alpha_r$, $\beta_r$, $U_r$ & test intervals for the smallest gaps and the corresponding distances & \hyperref[sec:min]{\S\ref*{sec:min}} & \hyperref[def:thmone]{\pageref*{def:thmone}}\\[3pt]
+$\bar\beta$, $\varepsilon$ & largest right end point and the corresponding distance & \hyperref[sec:min]{\S\ref*{sec:min}} & \hyperref[def:thmone]{\pageref*{def:thmone}}\\[3pt]
+$Z_r$, $k_r$, $k$ & pair counts, orders of factorial moments and their sum & \hyperref[sec:min]{\S\ref*{sec:min}} & \hyperref[def:thmone]{\pageref*{def:thmone}}\\[3pt]
+$q$, $\tau$ & numbers of points and components of a graph of pairs & \hyperref[sec:min]{\S\ref*{sec:min}} & \hyperref[def:thmone]{\pageref*{def:thmone}}\\[3pt]
+$x_m$, $u_m$ & points in Lemma~\ref{lem:forest}; in the factorial moments, left point and length of the $m$th pair & \hyperref[sec:min]{\S\ref*{sec:min}} & \hyperref[def:thmone]{\pageref*{def:thmone}}\\[3pt]
+$s(x)$ & gap length at level $x$ & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:sN]{\pageref*{def:sN}}\\[3pt]
+$\eta$, $I_j$ & width of a cell and the cells & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:cells]{\pageref*{def:cells}}\\[3pt]
+$Y_j(s)$, $W(s)$ & indicator of a cell followed by an empty stretch, and their sum & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:cells]{\pageref*{def:cells}}\\[3pt]
+$G(s)$ & number of gaps longer than $s$ starting in a cell & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:cells]{\pageref*{def:cells}}\\[3pt]
+$\mathcal E$ & event that the largest eigenvalue lies in a cell & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[lem:sandwich]{\pageref*{lem:sandwich}}\\[3pt]
+$W_r$, $G_r$, $Z^r_j$ & increments of $W$ and $G$ over the levels of an interval, and their cell terms & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:thmtwo]{\pageref*{def:thmtwo}}\\[3pt]
+$r(m)$, $M$, $C_0$ & interval of the $m$th cell, number of cells, width of the range of levels & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:thmtwo]{\pageref*{def:thmtwo}}\\[3pt]
+cluster, $\mathsf c$ & maximal run of nearby cells and the number of runs & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:cluster]{\pageref*{def:cluster}}\\[3pt]
+$K_i$ & set required to be empty for a cell & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:K2]{\pageref*{def:K2}}\\[3pt]
+$\chi(B)$ & indicator that $B$ contains no eigenvalue & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:chi]{\pageref*{def:chi}}\\[3pt]
+$p_r$, $\mu_r(\eta)$ & limit probability of one cell and limit Poisson mean & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:chi]{\pageref*{def:chi}}\\[3pt]
+$\Delta(x)$, $b_\eta$ & change of $W$ under a shift of one cell width and the limit of its mean & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:Delta]{\pageref*{def:Delta}}\\[3pt]
+$N_r$ & number of gaps in an interval of normalised lengths & \hyperref[sec:max]{\S\ref*{sec:max}} & \hyperref[def:Delta]{\pageref*{def:Delta}}\\[3pt]
+\end{longtable}
+}
+%NOTATION-END
+
+\end{document}
